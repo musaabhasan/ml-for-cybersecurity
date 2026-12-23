@@ -1,0 +1,29 @@
+# Data contract: worked example for the endpoint detector (Lab 1).
+# Copy this file, then replace every value. Names and owners are placeholders.
+contract: endpoint_process_window
+version: 1.0.0
+owner: endpoint-engineering          # who fixes it when it breaks
+consumers: [endpoint-anomaly-model]
+grain: one row per host, process, and five-minute window
+update_frequency: every 5 minutes
+max_lateness_minutes: 15
+retention_days: 90
+
+fields:
+  - {name: window_start, type: timestamp, unit: UTC, required: true}
+  - {name: host_id, type: string, required: true, sensitivity: internal}
+  - {name: host_role, type: enum, values: [workstation, database, build], required: true}
+  - {name: cpu_percent, type: float, unit: percent of one host, min: 0, max: 100, required: true}
+  - {name: rss_mb, type: float, unit: MB, min: 0, required: true}
+  - {name: write_mb, type: float, unit: MB per window, min: 0, required: true}
+  - {name: threads, type: integer, min: 1, required: true}
+  - {name: sockets, type: integer, min: 0, required: false, on_missing: route to degraded mode}
+
+excluded_fields:
+  - {name: command_line, reason: may contain secrets; store a keyed hash if needed}
+  - {name: user_name, reason: not needed for the decision}
+
+quality_gates:                       # checked before scoring, not after
+  - {check: required fields present, minimum_pass_rate: 0.99, on_fail: stop scoring and alert owner}
+  - {check: values within min and max, minimum_pass_rate: 0.999, on_fail: stop scoring and alert owner}
+  - {check: hosts reporting compared with inventory, minimum_pass_rate: 0.95, on_fail: mark results as partial}

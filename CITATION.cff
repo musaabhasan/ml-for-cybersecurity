@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this material, please cite it as below.
+type: software
+title: "Machine Learning for Cybersecurity: labs, scripts, and templates"
+authors:
+  - given-names: Musaab
+    family-names: Hasan
+url: https://github.com/musaabhasan/ml-for-cybersecurity
+repository-code: https://github.com/musaabhasan/ml-for-cybersecurity
+date-released: "2026-12-23"
+keywords: [cybersecurity, machine learning, anomaly detection, threat detection]

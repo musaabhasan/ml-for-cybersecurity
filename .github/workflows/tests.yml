@@ -1,0 +1,24 @@
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        part:
+          - {name: labs, folder: book-resources}
+          - {name: kit, folder: ml-cybersecurity-kit}
+    name: ${{ matrix.part.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pytest
+        working-directory: ${{ matrix.part.folder }}
+      - run: python -m pytest -q tests
+        working-directory: ${{ matrix.part.folder }}

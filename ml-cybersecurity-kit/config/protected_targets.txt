@@ -1,0 +1,5 @@
+# Systems that must never be contained automatically. One per line: a VM name
+# or ID, an address, or a range. These are examples; replace them.
+dc-01                 # domain controller
+backup-01             # backup server
+10.0.0.0/24           # management network
