@@ -57,6 +57,6 @@ Product and organisation names belong to their owners. This project is independe
 
 ## Licence and citation
 
-The code is under the [MIT licence](LICENSE). That covers the Python files, the configuration files, and the sample data. The written material (the Markdown files) is © 2026 Musaab Hasan: you may read it, link to it, and use it for teaching with credit. Please ask before republishing it.
+The code is under the [MIT licence](LICENSE). That covers the Python files, the configuration files, and the sample data. The written material (the Markdown files) is © Musaab Hasan: you may read it, link to it, and use it for teaching with credit. Please ask before republishing it.
 
 To cite this work, use **Cite this repository** on the right.
